@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class TreasureChest : MonoBehaviour
@@ -35,14 +34,7 @@ public class TreasureChest : MonoBehaviour
 
         if (player == null || equipment == null) return;
 
-        if (isWeapon)
-        {
-            player.EquipWeapon(equipment);
-        }
-        else
-        {
-            player.EquipArmor(equipment);
-        }
+        player.AddEquipment(equipment, isWeapon);
 
         opened = true;
 
