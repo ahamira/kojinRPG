@@ -41,6 +41,9 @@ public class BattleUnit : MonoBehaviour
     {
         int damage = (attackerAtk / 2) - (defense / 4);
 
+        float randomRate = Random.Range(0.9f, 1.11f);
+        damage = Mathf.RoundToInt(damage * randomRate);
+
         if (isDefending)
             damage /= 2;
 
