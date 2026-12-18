@@ -2,18 +2,21 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 
 public class EquipmentMenu : MonoBehaviour
 {
+    [Header("プレイヤー")]
     public Playerstatus player;
 
+    [Header("ステータス表示")]
     public TMP_Text weaponText;
     public TMP_Text armorText;
     public TMP_Text statusText;
 
+    [Header("装備画面")]
     public GameObject equipmentPanel;
 
+    [Header("装備選択")]
     public TMP_Dropdown weaponDropdown;
     public TMP_Dropdown armorDropdown;
 
@@ -21,6 +24,12 @@ public class EquipmentMenu : MonoBehaviour
 
     void Start()
     {
+        weaponDropdown.onValueChanged.RemoveAllListeners();
+        armorDropdown.onValueChanged.RemoveAllListeners();
+
+        weaponDropdown.onValueChanged.AddListener(ChangeWeapon);
+        armorDropdown.onValueChanged.AddListener(ChangeArmor);
+
         equipmentPanel.SetActive(false);
     }
 
@@ -49,30 +58,36 @@ public class EquipmentMenu : MonoBehaviour
             UpdateMenu();
         }
     }
-
     void RefreshDropdowns()
     {
+        if (player == null) return;
+
         weaponDropdown.ClearOptions();
         armorDropdown.ClearOptions();
 
-        List<string> weapons = new List<string>();
-        List<string> armors = new List<string>();
+        weaponDropdown.options.Add(
+            new TMP_Dropdown.OptionData("なし"));
 
-        weapons.Add("なし");
-        armors.Add("なし");
+        armorDropdown.options.Add(
+            new TMP_Dropdown.OptionData("なし"));
 
         foreach (EquipmentData item in player.ownedWeapons)
         {
-            weapons.Add(item.equipmentName);
+            if (item != null)
+            {
+                weaponDropdown.options.Add(
+                    new TMP_Dropdown.OptionData(item.equipmentName));
+            }
         }
 
         foreach (EquipmentData item in player.ownedArmors)
         {
-            armors.Add(item.equipmentName);
+            if (item != null)
+            {
+                armorDropdown.options.Add(
+                    new TMP_Dropdown.OptionData(item.equipmentName));
+            }
         }
-
-        weaponDropdown.AddOptions(weapons);
-        armorDropdown.AddOptions(armors);
 
         int weaponIndex = player.equippedWeapon == null
             ? 0 : player.ownedWeapons.IndexOf(player.equippedWeapon) + 1;
@@ -82,36 +97,54 @@ public class EquipmentMenu : MonoBehaviour
 
         weaponDropdown.SetValueWithoutNotify(weaponIndex);
         armorDropdown.SetValueWithoutNotify(armorIndex);
-    }
 
+        weaponDropdown.RefreshShownValue();
+        armorDropdown.RefreshShownValue();
+    }
     public void ChangeWeapon(int index)
     {
+        if (player == null) return;
+
         if (index == 0)
         {
-            player.equippedWeapon = null;
+            player.EquipWeapon(null);
         }
         else if (index > 0 && index <= player.ownedWeapons.Count)
         {
-            player.EquipWeapon(player.ownedWeapons[index - 1]);
+            EquipmentData weapon = player.ownedWeapons[index - 1];
+
+            if (weapon != null)
+            {
+                player.EquipWeapon(weapon);
+            }
         }
+
+        Debug.Log("武器変更処理：" + index);
 
         UpdateMenu();
     }
-
     public void ChangeArmor(int index)
     {
+        if (player == null) return;
+
         if (index == 0)
         {
-            player.equippedArmor = null;
+            player.EquipArmor(null);
         }
         else if (index > 0 && index <= player.ownedArmors.Count)
         {
-            player.EquipArmor(player.ownedArmors[index - 1]);
+            EquipmentData armor = player.ownedArmors[index - 1];
+
+            if (armor != null)
+            {
+                player.EquipArmor(armor);
+            }
         }
+
+        Debug.Log("防具変更処理：" + index);
 
         UpdateMenu();
     }
-
     public void UpdateMenu()
     {
         if (player == null) return;

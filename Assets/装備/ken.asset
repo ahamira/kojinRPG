@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 830642dcf91861f4ebc3bc1ce0fa5533, type: 3}
   m_Name: ken
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentData
-  equipmentName: ken
+  equipmentName: "\u5263"
   icon: {fileID: 0}
-  attackBonus: 4
+  attackBonus: 10
   defenseBonus: 0
   hpBonus: 0

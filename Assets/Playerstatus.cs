@@ -111,15 +111,30 @@ public class Playerstatus : MonoBehaviour
     public void EquipWeapon(EquipmentData weapon)
     {
         equippedWeapon = weapon;
-        Debug.Log("武器を装備：" + weapon.equipmentName);
+
+        if (weapon == null)
+        {
+            Debug.Log("武器を外した");
+        }
+        else
+        {
+            Debug.Log("武器を装備：" + weapon.equipmentName);
+        }
     }
 
     public void EquipArmor(EquipmentData armor)
     {
         equippedArmor = armor;
-        Debug.Log("防具を装備：" + armor.equipmentName);
-    }
 
+        if (armor == null)
+        {
+            Debug.Log("防具を外した");
+        }
+        else
+        {
+            Debug.Log("防具を装備：" + armor.equipmentName);
+        }
+    }
     public void AddEquipment(EquipmentData equipment, bool isWeapon)
     {
         if (equipment == null) return;
